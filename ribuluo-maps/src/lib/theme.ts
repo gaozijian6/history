@@ -31,3 +31,6 @@ export const FONT =
 
 // 左上角、右上角留给水印：这两个角里不放任何文字
 export const CORNER = {w: 560, h: 240};
+
+// 最下方一行留给字幕：这条高度里不放任何文字、图例和信息卡
+export const SUB = {h: 170};
