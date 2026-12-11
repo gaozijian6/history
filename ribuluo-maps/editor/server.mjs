@@ -1,4 +1,4 @@
-// 对时编辑器的本地服务：./scripts/dev.sh editor
+// 对时编辑器的本地服务：./scripts/dev.sh ribuluo-maps editor
 // 打开 http://localhost:3123 ，载入配音、拖时间、保存，都在本机完成，不上传到任何地方。
 import http from 'node:http';
 import {createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync, createWriteStream} from 'node:fs';

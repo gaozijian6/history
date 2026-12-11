@@ -4,7 +4,7 @@ import {MapScene} from './lib/MapScene';
 import {SHOTS, TIMINGS, resolve} from './lib/resolve';
 import {W, H, FPS} from './lib/theme';
 
-// 预览（./scripts/dev.sh）时自动带上配音，方便对口型；正常渲染不带配音。
+// 预览（./scripts/dev.sh ribuluo-maps）时自动带上配音，方便对口型；正常渲染不带配音。
 // 想渲染出带配音的视频：node render-all.mjs --voice
 const withVoice = () => getRemotionEnvironment().isStudio || Boolean((getInputProps() as any).withVoice);
 

@@ -19,14 +19,14 @@
 4. 在 `history` 文件夹里运行：
 
    ```
-   ./scripts/dev.sh baqi-mg           # 预览（带配音）
-   ./scripts/dev.sh baqi-mg editor    # 对时编辑器
-   ./scripts/dev.sh baqi-mg render    # 渲染全部画面到 baqi-mg/out/
-   ./scripts/dev.sh baqi-mg voice     # 带配音渲染
+   ./scripts/dev.sh           # 预览（带配音）
+   ./scripts/dev.sh editor    # 对时编辑器
+   ./scripts/dev.sh render    # 渲染全部画面到 baqi-mg/out/
+   ./scripts/dev.sh voice     # 带配音渲染
    ```
 
    只渲染其中几个：在 `baqi-mg` 里运行 `node render-all.mjs MG08 MG14`。
-   不写项目名时，`./scripts/dev.sh` 还是打开日不落那个工程。
+   日不落那个工程要写上文件夹名：`./scripts/dev.sh ribuluo-maps`。
 
 ## 时间是怎么定的
 
