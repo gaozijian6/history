@@ -3,7 +3,7 @@ import {geoCircle} from 'd3-geo';
 import type {Spec, Marker} from '../lib/MapScene';
 import {fracAt, isDay, LonLat} from '../lib/geo';
 import {ramp, vis} from '../lib/anim';
-import {C, FONT} from '../lib/theme';
+import {C, FONT, SUB} from '../lib/theme';
 import {
   P,
   UK_HOME,
@@ -88,7 +88,7 @@ export const RM01: Spec = {
   htmlExtra: (t, k) => {
     const area = Math.round(3550 * ramp(t, k.信息卡出现, k.面积数到头));
     const comp = vis(t, k.面积对比出现, Infinity, 0.8);
-    const maxSide = 600;
+    const maxSide = 520;
     const side = (a: number) => Math.sqrt(a / 3550) * maxSide;
     return (
       <>
@@ -111,7 +111,7 @@ export const RM01: Spec = {
             <div style={{position: 'absolute', left: 0, right: 0, top: 40, textAlign: 'center', fontSize: 48, fontWeight: 800, opacity: comp}}>
               面积对比（按比例）
             </div>
-            <div style={{position: 'absolute', left: 120, right: 120, bottom: 110, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 70}}>
+            <div style={{position: 'absolute', left: 120, right: 120, bottom: SUB.h + 20, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 70}}>
               {squares.map((s) => {
                 const a = ramp(t, k[s.at], k[s.at] + 1);
                 const sd = side(s.area) * (0.4 + 0.6 * a);
@@ -263,7 +263,7 @@ export const RM05: Spec = {
     {pts: ARMADA_OUT, from: 17, to: 31, color: C.spain, width: 6, ship: true},
   ],
   markers: [
-    {at: P.coruna, label: '拉科鲁尼亚', sub: '1588年7月 起航', from: 0.5, align: 'start', color: C.spain},
+    {at: P.coruna, label: '拉科鲁尼亚', sub: '1588年7月 起航', from: 0.5, align: 'start', color: C.spain, dy: -30},
     {at: P.plymouth, label: '普利茅斯', sub: '英格兰舰队', from: 3.5, align: 'end', color: C.britain, dy: -24},
     {at: P.gravelines, label: '加莱外海', sub: '8月 一夜8艘火船冲进锚地', from: 10.5, align: 'start', color: '#ff6b35', pulse: true, dy: -40},
     {at: [-2.6, 59.4], label: '', from: 22, kind: 'storm'},
@@ -295,9 +295,9 @@ export const RM06: Spec = {
   ],
   fills: [{ids: ['360'], color: C.dutch, from: 1.5, opacity: 0.55}],
   markers: [
-    {at: P.batavia, label: '巴达维亚', sub: '荷兰东印度公司亚洲总部', from: 2.5, align: 'end', color: C.dutch, dy: 30},
+    {at: P.batavia, label: '巴达维亚', sub: '荷兰东印度公司亚洲总部', from: 2.5, align: 'end', color: C.dutch, dy: -20},
     {at: [127.8, 1.2], label: '香料群岛', sub: '丁香 · 肉豆蔻', from: 5, align: 'start', color: C.dutch},
-    {at: P.amboyna, label: '安汶岛', sub: '1623年 10名英国商人被处死', from: 8.5, align: 'start', color: '#ff6b6b', kind: 'cross', dy: 34},
+    {at: P.amboyna, label: '安汶岛', sub: '1623年 10名英国商人被处死', from: 8.5, align: 'end', color: '#ff6b6b', kind: 'cross', dy: -20},
     {at: P.madras, label: '马德拉斯', sub: '英国转做印度棉布', from: 18, align: 'end', color: C.britain, pulse: true},
     {at: P.surat, label: '苏拉特', sub: '英国商馆', from: 19, align: 'end', color: C.britain, dy: 40},
   ],
@@ -315,16 +315,16 @@ const SLAVE: LonLat[] = [P.westAfrica, [-20, 8], [-45, 12], P.barbados];
 export const RM07: Spec = {
   title: '17世纪 英国人在大西洋对岸',
   subtitle: '北美定居点 · 加勒比糖岛 · 从荷兰手里截下纽约',
-  cams: [{t: 0, cam: {lon: -46, lat: 28, zoom: 3.3}}],
+  cams: [{t: 0, cam: {lon: -46, lat: 26, zoom: 3.1}}],
   routes: [{pts: SLAVE, from: 0, to: 1, color: '#b58b3a', width: 5, dashed: true}],
   markers: [
-    {at: P.jamestown, label: '詹姆斯敦', sub: '1607年', align: 'end', dy: 34, color: C.britain},
-    {at: P.newYork, label: '新阿姆斯特丹→纽约', sub: '1664年 从荷兰手里夺得', align: 'end', dy: -26, color: C.britain},
+    {at: P.jamestown, label: '詹姆斯敦', sub: '1607年', align: 'end', dy: 50, color: C.britain},
+    {at: P.newYork, label: '新阿姆斯特丹→纽约', sub: '1664年 从荷兰手里夺得', align: 'end', dy: 34, color: C.britain},
     {at: P.plymouthMA, label: '普利茅斯', sub: '1620年 "五月花号"', align: 'start', color: C.britain},
     {at: P.jamaica, label: '牙买加', sub: '1655年', align: 'end', color: C.britain},
     {at: P.barbados, label: '巴巴多斯', sub: '17世纪20年代 甘蔗种植园', align: 'start', color: C.britain},
-    {at: P.suriname, label: '苏里南', sub: '荷兰人换走', align: 'start', color: C.dutch, dy: 26},
-    {at: P.westAfrica, label: '西非', sub: '奴隶被一船船运往美洲', align: 'end', color: '#b58b3a', dy: 34},
+    {at: P.suriname, label: '苏里南', sub: '荷兰人换走', align: 'start', color: C.dutch, dy: -50},
+    {at: P.westAfrica, label: '西非', sub: '奴隶被一船船运往美洲', align: 'end', color: '#b58b3a', dy: -50},
   ],
   note: '示意图',
 };
@@ -343,11 +343,11 @@ export const RM08: Spec = {
     {t: 52, cam: {lon: 80, lat: 21, zoom: 6.6}},
   ],
   markers: [
-    {at: P.madras, label: '马德拉斯', sub: '1639年', from: 1.5, align: 'start', color: C.britain},
+    {at: P.madras, label: '马德拉斯', sub: '1639年', from: 1.5, until: 28, align: 'start', color: C.britain},
     {at: P.bombay, label: '孟买', sub: '1668年 年租10英镑', from: 5, align: 'end', color: C.britain, pulse: true},
     {at: P.calcutta, label: '加尔各答', sub: '1690年', from: 10, align: 'start', color: C.britain, dy: 30},
     {at: P.delhi, label: '德里', sub: '莫卧儿帝国都城', from: 14, until: 27.5, align: 'start', color: '#c9a227'},
-    {at: P.pondicherry, label: '本地治里', sub: '法国东印度公司', from: 19, align: 'end', color: C.france, until: 28},
+    {at: P.pondicherry, label: '本地治里', sub: '法国东印度公司', from: 19, align: 'end', color: C.france, until: 28, dy: -30},
     {at: P.plassey, label: '普拉西', sub: '1757年6月', from: 31, align: 'start', color: '#ffd166', kind: 'star', dy: -10},
   ],
   captions: [
@@ -401,7 +401,7 @@ const CONVICT: LonLat[] = [P.portsmouth, [-12, 40], P.tenerife, [-25, 5], P.rio,
 export const RM10: Spec = {
   title: '1787—1788年 第一批流放船',
   subtitle: '11艘船 · 七百多名犯人 · 单程约8个月',
-  cams: [{t: 0, cam: {lon: 45, lat: 12, zoom: 1.55}}],
+  cams: [{t: 0, cam: {lon: 45, lat: 6, zoom: 1.45}}],
   routes: [{pts: CONVICT, from: 0, to: 1, color: C.route, width: 5}],
   markers: [
     {at: P.portsmouth, label: '朴次茅斯', sub: '1787年5月出发', align: 'start', color: C.britain, dy: 4},
@@ -437,7 +437,7 @@ const SEA_ROAD: LonLat[] = [
   P.london, [-2, 50], [-6, 48], [-10, 43], [-9.8, 38], [-5.6, 35.95], [3, 37.6], P.malta, [25, 33.6], P.portSaid, P.suez,
   [35, 25], [40, 17], [45, 12.4], [55, 13], [65, 11], [78, 5.5], [95, 6.5], [100, 3], P.singapore, [108, 5], [112, 15], P.hongKong,
 ];
-const WIDE = {lon: 52, lat: 8, zoom: 1.95};
+const WIDE = {lon: 42, lat: 2, zoom: 1.75};
 export const RM11: Spec = {
   title: '一条英国的海上高速公路',
   subtitle: '把全世界最要紧的海上路口一个个攥在手里',
@@ -455,11 +455,13 @@ export const RM11: Spec = {
     {at: P.gibraltar, label: '直布罗陀', from: 54, align: 'start', color: C.britain, dy: 52},
     {at: P.malta, label: '马耳他', sub: '1800年 从法军手里夺得', from: 7, until: 45, align: 'start', color: C.britain, dy: -18},
     {at: P.malta, label: '马耳他', from: 54, align: 'start', color: C.britain, dy: -18},
-    {at: P.capeGood, label: '好望角', sub: '1806年 从荷兰人手里拿下', from: 16, align: 'start', color: C.britain},
+    {at: P.capeGood, label: '好望角', sub: '1806年 从荷兰人手里拿下', from: 16, align: 'start', color: C.britain, dy: -40},
     {at: P.singapore, label: '新加坡', sub: '1819年 当时还是小渔村', from: 21, align: 'start', color: C.britain, dy: 30},
-    {at: P.aden, label: '亚丁', sub: '1839年', from: 27, align: 'start', color: C.britain, dy: 26},
+    {at: P.aden, label: '亚丁', sub: '1839年', from: 27, until: 44, align: 'start', color: C.britain, dy: 26},
     {at: P.hongKong, label: '香港', sub: '1842年割让 · 1898年租借新界 · 1997年回归', from: 31, align: 'end', color: C.britain, pulse: true, dy: -14},
     {at: P.suez, label: '苏伊士运河', sub: '1875年 买下近一半股份', from: 46.5, align: 'start', color: '#ffd166', pulse: true},
+    {at: P.aden, label: '亚丁', from: 54, align: 'start', color: C.britain, dy: 26},
+    {at: P.capeGood, label: '好望角', from: 54, align: 'start', color: C.britain, dy: -40},
   ],
   routes: [{pts: SEA_ROAD, from: 54, to: 64, color: C.route, width: 5, ship: true}],
   note: '示意图 · 航线为约略走向',
@@ -487,7 +489,7 @@ export const RM12: Spec = {
     {at: P.heartsContent, label: '纽芬兰', sub: '1866年 跨大西洋', from: 4, align: 'end', color: CYAN},
     {at: P.porthcurno, label: '英国', from: 5, align: 'start', color: CYAN, dy: 36},
     {at: P.bombay, label: '孟买', sub: '1870年 接通伦敦', from: 11, align: 'end', color: CYAN},
-    {at: P.darwin, label: '达尔文港', sub: '1871年 接到澳大利亚', from: 15, align: 'end', color: CYAN, dy: 34},
+    {at: P.darwin, label: '达尔文港', sub: '1871年 接到澳大利亚', from: 15, align: 'end', color: CYAN, dy: -30},
     {at: P.hongKong, label: '香港', sub: '1871年', from: 16, align: 'start', color: CYAN},
   ],
   note: '示意图 · 电缆为约略走向',
@@ -532,7 +534,7 @@ export const RM14: Spec = {
       style={{
         position: 'absolute',
         left: 64,
-        bottom: 110,
+        bottom: SUB.h + 20,
         width: 520,
         background: C.panel,
         borderRadius: 18,
@@ -562,12 +564,12 @@ const CAPE_CAIRO: LonLat[] = [P.cairo, [32.5, 15.6], [32.6, 0.3], [31, -13], [28
 export const RM15: Spec = {
   title: '1920年前后 英国在非洲',
   subtitle: '从北边的埃及，一直到南边的开普',
-  cams: [{t: 0, cam: {lon: 14, lat: 1, zoom: 2.55}}],
+  cams: [{t: 0, cam: {lon: 14, lat: -3, zoom: 2.0}}],
   fills: [{ids: AFRICA_UK, color: C.britain, opacity: 0.8}],
   routes: [{pts: CAPE_CAIRO, from: 0, to: 1, color: '#ffd166', width: 6, dashed: true}],
   markers: [
-    {at: P.cairo, label: '开罗', align: 'start', color: '#ffd166', dy: -10},
-    {at: P.capeTown, label: '开普敦', align: 'end', color: '#ffd166'},
+    {at: P.cairo, label: '开罗', align: 'start', color: '#ffd166', dy: 30},
+    {at: P.capeTown, label: '开普敦', align: 'end', color: '#ffd166', dy: -10},
     {at: [33.5, 5], label: '罗德斯的"开罗—开普敦"铁路梦', sub: '最终没有修通', kind: 'none', align: 'start', dx: 40, color: '#ffd166'},
     {at: [27.5, -16.5], label: '罗得西亚', sub: '今赞比亚、津巴布韦一带', kind: 'none', align: 'end', dx: -40, color: '#ffd166'},
   ],
@@ -678,7 +680,7 @@ export const RM17: Spec = {
         style={{
           position: 'absolute',
           right: 64,
-          bottom: 70,
+          bottom: SUB.h + 20,
           background: C.panel,
           borderRadius: 16,
           padding: '18px 28px',
