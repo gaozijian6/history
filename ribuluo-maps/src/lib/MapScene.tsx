@@ -61,7 +61,7 @@ export type Spec = {
   knobs?: Record<string, number>;
   night?: (t: number, k: Record<string, number>) => LonLat | null; // 太阳直射点，用来画昼夜
   captionTop?: boolean; // 字幕放到标题下方，避免挡住地图下部的标注
-  opening?: string[]; // 开场大标题（念标题时显示在正中），knobs.标题消失 控制消失时间
+  opening?: string[]; // 开场大标题（念标题时显示在正中），knobs.标题消失 控制消失时间，knobs.标题再现 控制第二次出现
 };
 
 const STILL_T = 9999; // 静态图：所有动画都处于完成状态
@@ -76,7 +76,9 @@ export const MapScene: React.FC<{spec: Spec; still?: boolean; k?: Record<string,
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = still ? STILL_T : frame / fps;
-  const openA = spec.opening && !still ? vis(t, -1, (k?.['标题消失'] ?? 3), 0.6) : 0;
+  // 开场大标题：念标题时显示，念完淡出；如果设了"标题再现"，念到那句时再出来一次
+  const openA =
+    spec.opening && !still ? Math.max(vis(t, -1, k['标题消失'] ?? 3, 0.6), k['标题再现'] !== undefined ? vis(t, k['标题再现'], Infinity, 0.8) : 0) : 0;
   const cam = camAt(spec.cams, still ? spec.cams[spec.cams.length - 1].t : t);
   const proj = makeProj(cam);
   const path = geoPath(proj);
