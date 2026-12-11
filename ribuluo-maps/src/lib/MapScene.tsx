@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, useCurrentFrame, useVideoConfig} from 'remotion';
 import {geoGraticule10, geoPath, geoCircle} from 'd3-geo';
 import {countries, makeProj, partialRoute, LonLat} from './geo';
 import {camAt, CamKey, ramp, vis} from './anim';
-import {C, FONT, W, H, CORNER} from './theme';
+import {C, FONT, W, H, CORNER, SUB} from './theme';
 
 export type FillLayer = {
   ids: string[];
@@ -234,7 +234,7 @@ export const MapScene: React.FC<{spec: Spec; still?: boolean; k?: Record<string,
           style={{
             position: 'absolute',
             left: 64,
-            bottom: 56,
+            bottom: SUB.h + 20,
             background: C.panel,
             padding: '16px 22px',
             borderRadius: 12,
@@ -265,7 +265,7 @@ export const MapScene: React.FC<{spec: Spec; still?: boolean; k?: Record<string,
               position: 'absolute',
               left: 0,
               right: 0,
-              ...(spec.captionTop ? {top: 200} : {bottom: 150}),
+              ...(spec.captionTop ? {top: 200} : {bottom: SUB.h + 40}),
               textAlign: 'center',
               opacity: a,
             }}
@@ -303,7 +303,7 @@ export const MapScene: React.FC<{spec: Spec; still?: boolean; k?: Record<string,
       ) : null}
       {audio ? <Audio src={audio.src} startFrom={Math.max(0, Math.round(audio.offset * fps))} /> : null}
 
-      <div style={{position: 'absolute', right: 40, bottom: 26, color: 'rgba(255,255,255,0.45)', fontSize: 20}}>
+      <div style={{position: 'absolute', right: 40, bottom: SUB.h + 8, color: 'rgba(255,255,255,0.45)', fontSize: 20}}>
         {spec.note ?? '示意图 · 疆域按今日国界近似'}
       </div>
     </AbsoluteFill>
