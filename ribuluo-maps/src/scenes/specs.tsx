@@ -204,7 +204,6 @@ export const RM03: Spec = {
     {at: [5, 22], label: '归葡萄牙', from: 7, kind: 'none', align: 'middle', color: C.portugal},
     {at: [-40, -10], label: '巴西东部落在线东', sub: '后来成了葡萄牙的', from: 9, align: 'start', color: C.portugal},
   ],
-  captions: [{text: '其他国家：一个都没被问过', from: 11.5}],
   note: '示意图 · 分界线约在西经46度',
 };
 
@@ -237,7 +236,6 @@ export const RM04: Spec = {
     {at: P.capeGood, label: '好望角', sub: '1580年', from: dAt(24), align: 'start'},
     {at: P.plymouth, label: '普利茅斯', sub: '1580年9月 只剩1艘回港', from: D1, align: 'start', dy: -30, pulse: true},
   ],
-  captions: [{text: '第一个指挥船队完成环球航行的英国人', from: D1 + 0.5}],
   note: '示意航线 · 途经点为约略位置',
 };
 
@@ -279,10 +277,7 @@ export const RM05: Spec = {
     {color: C.spain, label: '西班牙无敌舰队'},
     {color: C.britain, label: '英格兰舰队（虚线）'},
   ],
-  captions: [
-    {text: '火船冲散阵型，舰队被迫绕道北上', from: 13, to: 20},
-    {text: '出发约130艘 · 据说逃回西班牙的只剩一半多', from: 31.5},
-  ],
+  captions: [{text: '火船冲散阵型，舰队被迫绕道北上', from: 13, to: 20}],
   note: '示意航线',
 };
 
@@ -292,7 +287,6 @@ export const RM05: Spec = {
 const RETREAT: LonLat[] = [P.amboyna, [118, -8], [105, -9], [95, -3], [86, 6], P.madras];
 export const RM06: Spec = {
   title: '香料群岛之争',
-  captionTop: true,
   subtitle: '17世纪初 · 英荷两家东印度公司',
   cams: [
     {t: 0, cam: {lon: 112, lat: 2, zoom: 5.2}},
@@ -312,7 +306,6 @@ export const RM06: Spec = {
     {color: C.dutch, label: '荷兰势力范围'},
     {color: C.britain, label: '英国商馆'},
   ],
-  captions: [{text: '香料抢不过荷兰人，英国人退到了印度', from: 21}],
 };
 
 // ====================================================================
@@ -394,7 +387,6 @@ export const RM09: Spec = {
     {at: P.plassey, label: '普拉西', sub: '1757年', from: 25, align: 'end', color: C.britain, dy: -20},
     {at: P.pondicherry, label: '本地治里', sub: '法国只剩几个小港口', from: 28, align: 'end', color: C.france},
   ],
-  captions: [{text: '1763年 英国拿下加拿大，在印度压过法国', from: 34}],
   legend: [
     {color: C.britain, label: '英国'},
     {color: C.france, label: '法国'},
@@ -470,7 +462,6 @@ export const RM11: Spec = {
     {at: P.suez, label: '苏伊士运河', sub: '1875年 买下近一半股份', from: 46.5, align: 'start', color: '#ffd166', pulse: true},
   ],
   routes: [{pts: SEA_ROAD, from: 54, to: 64, color: C.route, width: 5, ship: true}],
-  captions: [{text: '从伦敦到香港，一路都能停在自家的港口', from: 64}],
   note: '示意图 · 航线为约略走向',
 };
 
@@ -499,7 +490,6 @@ export const RM12: Spec = {
     {at: P.darwin, label: '达尔文港', sub: '1871年 接到澳大利亚', from: 15, align: 'end', color: CYAN, dy: 34},
     {at: P.hongKong, label: '香港', sub: '1871年', from: 16, align: 'start', color: CYAN},
   ],
-  captions: [{text: '从前一封信走几个月，如今伦敦当天就知道', from: 17}],
   note: '示意图 · 电缆为约略走向',
 };
 
@@ -609,7 +599,6 @@ export const RM16: Spec = {
   captions: [
     {text: '两次世界大战：海外投资卖了七七八八，欠下美国大笔债务', from: 10, to: 20},
     {text: '此后几十年，亚非殖民地陆续独立', from: 44.5, to: 53},
-    {text: '很多人把这一天，看作大英帝国真正落幕', from: 58},
   ],
   legend: empireLegend,
   note: '示意图 · 独立时间各地不一 · 疆域按今日国界近似',
