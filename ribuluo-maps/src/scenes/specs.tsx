@@ -84,7 +84,7 @@ export const RM01: Spec = {
     {ids: MANDATES, color: C.mandate, from: 7, fade: 1.5},
   ],
   legend: empireLegend,
-  knobs: {标题消失: 3, 信息卡出现: 2, 面积数到头: 9, 信息卡消失: 15, 面积对比出现: 15, 英国本土方块: 16, 广西方块: 17.5, 中国方块: 21, 帝国方块: 24, 结论句出现: 26},
+  knobs: {标题消失: 3, 标题再现: 40, 信息卡出现: 2, 面积数到头: 9, 信息卡消失: 15, 面积对比出现: 15, 英国本土方块: 16, 广西方块: 17.5, 中国方块: 21, 帝国方块: 24, 结论句出现: 26},
   htmlExtra: (t, k) => {
     const area = Math.round(3550 * ramp(t, k.信息卡出现, k.面积数到头));
     const comp = vis(t, k.面积对比出现, Infinity, 0.8);
