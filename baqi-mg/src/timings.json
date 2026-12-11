@@ -1,21 +1,12 @@
 {
  "audioFile": "voice.mp3",
  "shots": {
-  "MG01": {"seconds": 36.88, "audioOffset": 0.0},
-  "MG02": {"seconds": 28.73, "audioOffset": 66.52},
-  "MG03": {"seconds": 24.86, "audioOffset": 95.44},
-  "MG04": {"seconds": 37.07, "audioOffset": 139.27},
-  "MG05": {"seconds": 24.03, "audioOffset": 176.47},
-  "MG06": {"seconds": 35.77, "audioOffset": 299.49},
-  "MG07": {"seconds": 33.13, "audioOffset": 363.7},
-  "MG08": {"seconds": 65.12, "audioOffset": 396.95},
-  "MG09": {"seconds": 51.87, "audioOffset": 513.59},
-  "MG10": {"seconds": 73.92, "audioOffset": 565.58},
-  "MG11": {"seconds": 55.88, "audioOffset": 639.7},
-  "MG12": {"seconds": 39.16, "audioOffset": 695.78},
-  "MG13": {"seconds": 66.27, "audioOffset": 845.8},
-  "MG14": {"seconds": 44.28, "audioOffset": 912.19, "t": {"markers.0.until": 13.73, "markers.1.until": 13.73, "markers.2.until": 13.73, "markers.3.until": 13.73, "markers.4.until": 13.73, "markers.5.until": 13.73}},
-  "MG15": {"seconds": 59.29, "audioOffset": 991.9},
-  "MG16": {"seconds": 40.3, "audioOffset": 1127.63}
+  "MG01": {"seconds": 64.0, "audioOffset": 299.49},
+  "MG02": {"seconds": 29.63, "audioOffset": 609.87},
+  "MG03": {"seconds": 55.88, "audioOffset": 639.7},
+  "MG04": {"seconds": 77.08, "audioOffset": 735.07},
+  "MG05": {"seconds": 66.27, "audioOffset": 845.8},
+  "MG06": {"seconds": 28.79, "audioOffset": 1022.4},
+  "MG07": {"seconds": 40.3, "audioOffset": 1127.63}
  }
 }

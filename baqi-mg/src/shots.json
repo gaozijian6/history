@@ -1,18 +1,9 @@
 [
- {"id": "MG01", "kind": "video", "seconds": 36.9, "designSeconds": 36.88, "name": "八旗座次"},
- {"id": "MG02", "kind": "video", "seconds": 28.7, "designSeconds": 28.73, "name": "正与镶"},
- {"id": "MG03", "kind": "video", "seconds": 24.9, "designSeconds": 24.86, "name": "镶红旗换白边"},
- {"id": "MG04", "kind": "video", "seconds": 37.1, "designSeconds": 37.07, "name": "牛录就是大箭"},
- {"id": "MG05", "kind": "video", "seconds": 24.0, "designSeconds": 24.03, "name": "围猎阵型"},
- {"id": "MG06", "kind": "video", "seconds": 35.8, "designSeconds": 35.77, "name": "编制金字塔"},
- {"id": "MG07", "kind": "video", "seconds": 33.1, "designSeconds": 33.13, "name": "四旗变八旗"},
- {"id": "MG08", "kind": "video", "seconds": 65.1, "designSeconds": 65.12, "name": "萨尔浒之战"},
- {"id": "MG09", "kind": "video", "seconds": 51.9, "designSeconds": 51.87, "name": "八股东与十王亭"},
- {"id": "MG10", "kind": "video", "seconds": 73.9, "designSeconds": 73.92, "name": "旗随人走_镶黄登顶"},
- {"id": "MG11", "kind": "video", "seconds": 55.9, "designSeconds": 55.88, "name": "二十四旗矩阵"},
- {"id": "MG12", "kind": "video", "seconds": 39.2, "designSeconds": 39.16, "name": "上三旗与下五旗"},
- {"id": "MG13", "kind": "video", "seconds": 66.3, "designSeconds": 66.27, "name": "北京内城方位"},
- {"id": "MG14", "kind": "video", "seconds": 44.3, "designSeconds": 44.28, "name": "全国满城"},
- {"id": "MG15", "kind": "video", "seconds": 59.3, "designSeconds": 59.29, "name": "钱粮与绿营"},
- {"id": "MG16", "kind": "video", "seconds": 40.3, "designSeconds": 40.3, "name": "人口与兵额"}
+ {"id": "MG01", "kind": "video", "seconds": 64.0, "designSeconds": 64.0, "name": "编制与官名"},
+ {"id": "MG02", "kind": "video", "seconds": 29.6, "designSeconds": 29.63, "name": "镶黄登顶"},
+ {"id": "MG03", "kind": "video", "seconds": 55.9, "designSeconds": 55.88, "name": "二十四旗"},
+ {"id": "MG04", "kind": "video", "seconds": 77.1, "designSeconds": 77.08, "name": "上三旗与下五旗"},
+ {"id": "MG05", "kind": "video", "seconds": 66.3, "designSeconds": 66.27, "name": "北京内城方位"},
+ {"id": "MG06", "kind": "video", "seconds": 28.8, "designSeconds": 28.79, "name": "八旗和绿营"},
+ {"id": "MG07", "kind": "video", "seconds": 40.3, "designSeconds": 40.3, "name": "人口与兵额"}
 ]
