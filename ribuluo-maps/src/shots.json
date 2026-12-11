@@ -1,0 +1,19 @@
+[
+ {"id": "RM01", "kind": "video", "seconds": 27.2, "name": "开场_1920年大英帝国与面积对比", "designSeconds": 31},
+ {"id": "RM02", "kind": "still", "seconds": 0, "name": "西班牙_第一个日不落帝国"},
+ {"id": "RM03", "kind": "video", "seconds": 13.5, "name": "1494年托尔德西利亚斯条约", "designSeconds": 16},
+ {"id": "RM04", "kind": "video", "seconds": 21.1, "name": "德雷克环球航行", "designSeconds": 25},
+ {"id": "RM05", "kind": "video", "seconds": 32.8, "name": "1588年无敌舰队", "designSeconds": 37},
+ {"id": "RM06", "kind": "video", "seconds": 26.3, "name": "香料群岛之争_转向印度", "designSeconds": 30},
+ {"id": "RM07", "kind": "still", "seconds": 0, "name": "17世纪大西洋对岸的英国据点"},
+ {"id": "RM08", "kind": "video", "seconds": 52.9, "name": "东印度公司在印度_普拉西", "designSeconds": 58},
+ {"id": "RM09", "kind": "video", "seconds": 39.4, "name": "七年战争", "designSeconds": 44},
+ {"id": "RM10", "kind": "still", "seconds": 0, "name": "第一批流放船开往澳大利亚"},
+ {"id": "RM11", "kind": "video", "seconds": 62.6, "name": "海上要道_英国的海上高速公路", "designSeconds": 68},
+ {"id": "RM12", "kind": "video", "seconds": 18.3, "name": "海底电报电缆", "designSeconds": 21},
+ {"id": "RM13", "kind": "video", "seconds": 15.3, "name": "1815至1914年移民潮", "designSeconds": 18},
+ {"id": "RM14", "kind": "still", "seconds": 0, "name": "一千名文官管三亿人"},
+ {"id": "RM15", "kind": "still", "seconds": 0, "name": "1920年前后英国在非洲"},
+ {"id": "RM16", "kind": "video", "seconds": 61.0, "name": "从巅峰到落幕", "designSeconds": 67},
+ {"id": "RM17", "kind": "video", "seconds": 15.8, "name": "太阳至今没在英国领土上落下", "designSeconds": 19}
+]
