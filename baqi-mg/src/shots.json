@@ -1,9 +1,10 @@
 [
- {"id": "MG01", "kind": "video", "seconds": 64.0, "designSeconds": 64.0, "name": "编制与官名"},
- {"id": "MG02", "kind": "video", "seconds": 29.6, "designSeconds": 29.63, "name": "镶黄登顶"},
- {"id": "MG03", "kind": "video", "seconds": 55.9, "designSeconds": 55.88, "name": "二十四旗"},
- {"id": "MG04", "kind": "video", "seconds": 77.1, "designSeconds": 77.08, "name": "上三旗与下五旗"},
- {"id": "MG05", "kind": "video", "seconds": 66.3, "designSeconds": 66.27, "name": "北京内城方位"},
- {"id": "MG06", "kind": "video", "seconds": 28.8, "designSeconds": 28.79, "name": "八旗和绿营"},
- {"id": "MG07", "kind": "video", "seconds": 40.3, "designSeconds": 40.3, "name": "人口与兵额"}
+ {"id": "MG01", "kind": "video", "seconds": 24.0, "designSeconds": 24.03, "name": "围猎阵型"},
+ {"id": "MG02", "kind": "video", "seconds": 64.0, "designSeconds": 64.0, "name": "编制与官名"},
+ {"id": "MG03", "kind": "video", "seconds": 29.6, "designSeconds": 29.63, "name": "镶黄登顶"},
+ {"id": "MG04", "kind": "video", "seconds": 55.9, "designSeconds": 55.88, "name": "二十四旗"},
+ {"id": "MG05", "kind": "video", "seconds": 77.1, "designSeconds": 77.08, "name": "上三旗与下五旗"},
+ {"id": "MG06", "kind": "video", "seconds": 66.3, "designSeconds": 66.27, "name": "北京内城方位"},
+ {"id": "MG07", "kind": "video", "seconds": 28.8, "designSeconds": 28.79, "name": "八旗和绿营"},
+ {"id": "MG08", "kind": "video", "seconds": 40.3, "designSeconds": 40.3, "name": "人口与兵额"}
 ]

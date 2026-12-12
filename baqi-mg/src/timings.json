@@ -1,12 +1,13 @@
 {
  "audioFile": "voice.mp3",
  "shots": {
-  "MG01": {"seconds": 64.0, "audioOffset": 299.49},
-  "MG02": {"seconds": 29.63, "audioOffset": 609.87},
-  "MG03": {"seconds": 55.88, "audioOffset": 639.7},
-  "MG04": {"seconds": 77.08, "audioOffset": 735.07},
-  "MG05": {"seconds": 66.27, "audioOffset": 845.8},
-  "MG06": {"seconds": 28.79, "audioOffset": 1022.4},
-  "MG07": {"seconds": 40.3, "audioOffset": 1127.63}
+  "MG01": {"seconds": 24.03, "audioOffset": 176.47},
+  "MG02": {"seconds": 64.0, "audioOffset": 299.49},
+  "MG03": {"seconds": 29.63, "audioOffset": 609.87},
+  "MG04": {"seconds": 55.88, "audioOffset": 639.7},
+  "MG05": {"seconds": 77.08, "audioOffset": 735.07},
+  "MG06": {"seconds": 66.27, "audioOffset": 845.8},
+  "MG07": {"seconds": 28.79, "audioOffset": 1022.4},
+  "MG08": {"seconds": 40.3, "audioOffset": 1127.63}
  }
 }
