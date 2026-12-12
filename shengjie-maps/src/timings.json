@@ -1,0 +1,27 @@
+{
+ "audioFile": "voice.mp3",
+ "shots": {
+  "RM01": {"seconds": 47.93},
+  "RM02": {"seconds": 49.17},
+  "RM03": {"seconds": 57.51},
+  "RM04": {},
+  "RM05": {"seconds": 40.65},
+  "RM06": {"seconds": 50.06},
+  "RM07": {"seconds": 39.23},
+  "RM08": {"seconds": 40.83},
+  "RM09": {"seconds": 52.37},
+  "RM10": {"seconds": 93.55},
+  "RM11": {"seconds": 48.82},
+  "RM12": {"seconds": 77.22},
+  "RM13": {"seconds": 77.57},
+  "RM14": {"seconds": 37.28},
+  "RM15": {"seconds": 37.63},
+  "RM16": {"seconds": 38.88},
+  "RM17": {"seconds": 30.53},
+  "RM18": {"seconds": 44.56},
+  "RM19": {},
+  "RM20": {},
+  "RM21": {},
+  "RM22": {}
+ }
+}
