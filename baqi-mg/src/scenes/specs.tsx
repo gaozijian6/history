@@ -1,4 +1,4 @@
-// 《“正黄旗”“镶白旗”到底是什么意思？八旗是怎么来的？》7 段 MG 动画（只做复杂概念和对比图）
+// 《“正黄旗”“镶白旗”到底是什么意思？八旗是怎么来的？》8 段 MG 动画（只做复杂概念和对比图）
 // 每段的 knobs 是这段里各个动作开始的时间（秒），已按配音对好，见 design.json；
 // 想微调就在对时编辑器里调，调过的时间存进 src/timings.json。
 import React from 'react';
@@ -40,8 +40,58 @@ const Bracket: React.FC<{x0: number; x1: number; y: number; label: string; color
     </g>
   );
 
-// ───────── MG01 牛录·甲喇·固山 + 佐领·参领·都统 ─────────
-const MG01 = MG('牛录 · 甲喇 · 固山', 'MG01', (t, k) => {
+// ───────── MG01 围猎阵型（面朝南：左翼在东、右翼在西）─────────
+const huntPos = (t: number, k: K, cx = 960, cy = 590, R = 270) => {
+  const open = r(t, k.撒开, Math.max(0.5, k.合拢 - k.撒开));
+  const close = r(t, k.合拢, 2.2);
+  const th = 8 + 107 * open + 62 * close;
+  const pts: {x: number; y: number; side: number}[] = [];
+  [-1, 1].forEach((s) => {
+    for (let j = 0; j < 12; j++) {
+      const a = ((th * (j + 1)) / 12) * (Math.PI / 180);
+      pts.push({x: cx + s * R * Math.sin(a), y: cy - R * Math.cos(a), side: s});
+    }
+  });
+  return pts;
+};
+const MG01 = MG('围猎：左翼和右翼', 'MG01', (t, k) => {
+  const pts = huntPos(t, k);
+  const drive = r(t, k.撒开, k.合拢 - k.撒开 + 1.5);
+  const end = 1 - r(t, k.三百年, 0.8) * 0.5;
+  return (
+    <>
+      <g opacity={end}>
+        <rect x={944} y={274} width={32} height={32} fill={C.gold} />
+        <Txt x={995} y={300} size={26} color={C.muted}>
+          指挥：面朝南，左手是东
+        </Txt>
+        {Array.from({length: 6}, (_, i) => {
+          const x = lerp(760 + i * 80, 900 + (i % 3) * 60, drive);
+          const y = lerp(860, 560 + Math.floor(i / 3) * 60, drive);
+          return <ellipse key={i} cx={x} cy={y} rx={16} ry={10} fill="#a0703c" opacity={r(t, k.撒开, 0.6)} />;
+        })}
+        {pts.map((p, i) => (
+          <circle key={i} cx={p.x} cy={p.y} r={13} fill={p.side > 0 ? C.yellow : C.red} stroke="#0b0e12" strokeWidth={3} opacity={r(t, 0, 0.6)} />
+        ))}
+        <Txt x={1290} y={610} size={52} color={C.yellow} op={r(t, k.左右翼)}>
+          左翼（东）
+        </Txt>
+        <Txt x={630} y={610} size={52} anchor="end" color="#ff8a8a" op={r(t, k.左右翼)}>
+          （西）右翼
+        </Txt>
+      </g>
+      {['冲', '围', '合', '射'].map((w, i) => (
+        <Txt key={w} x={1720} y={400 + i * 110} size={72} anchor="middle" color={C.gold} op={v(t, k.冲围合射 + i * 0.35, k.三百年)}>
+          {w}
+        </Txt>
+      ))}
+      <Card x={1310} y={330} w={540} lines={['左翼 · 右翼', '跟着八旗用了三百年']} op={v(t, k.三百年)} />
+    </>
+  );
+});
+
+// ───────── MG02 牛录·甲喇·固山 + 佐领·参领·都统 ─────────
+const MG02 = MG('牛录 · 甲喇 · 固山', 'MG02', (t, k) => {
   const g = 1 - r(t, k.招牌, 0.8);
   const p2 = r(t, k.官名, 0.8);
   const n = t < k.甲喇 ? 300 : t < k.七千五 ? 1500 : Math.round(1500 + 6000 * r(t, k.七千五, 1.5));
@@ -170,10 +220,10 @@ const MG01 = MG('牛录 · 甲喇 · 固山', 'MG01', (t, k) => {
   );
 });
 
-// ───────── MG02 镶黄登顶：以右为尊改成以左为尊 ─────────
+// ───────── MG03 镶黄登顶：以右为尊改成以左为尊 ─────────
 const LEFT_WING: BannerId[] = ['镶黄', '正白', '镶白', '正蓝'];
 const RIGHT_WING: BannerId[] = ['正黄', '正红', '镶红', '镶蓝'];
-const MG02 = MG('镶黄旗怎么排到了第一', 'MG02', (t, k) => {
+const MG03 = MG('镶黄旗怎么排到了第一', 'MG03', (t, k) => {
   const sw = r(t, k.左为尊 + 0.6, 1.6); // 0：右翼在上（打头），1：左翼在上
   const yTop = 390,
     yBot = 620;
@@ -212,8 +262,8 @@ const MG02 = MG('镶黄旗怎么排到了第一', 'MG02', (t, k) => {
   );
 });
 
-// ───────── MG03 二十四旗矩阵 ─────────
-const MG03 = MG('八旗其实是二十四旗', 'MG03', (t, k) => {
+// ───────── MG04 二十四旗矩阵 ─────────
+const MG04 = MG('八旗其实是二十四旗', 'MG04', (t, k) => {
   const rows = [
     {name: '满洲', year: '1635年改称', at: k.满洲 + 1},
     {name: '蒙古', year: '1635年前后', at: k.蒙古 + 0.5},
@@ -285,10 +335,10 @@ function y11(j: number) {
   return 410 + j * 130;
 }
 
-// ───────── MG04 上三旗与下五旗 ─────────
+// ───────── MG05 上三旗与下五旗 ─────────
 const UP3: BannerId[] = ['镶黄', '正黄', '正白'];
 const DOWN5: BannerId[] = ['正红', '镶白', '镶红', '正蓝', '镶蓝'];
-const MG04 = MG('上三旗 · 下五旗', 'MG04', (t, k) => {
+const MG05 = MG('上三旗 · 下五旗', 'MG05', (t, k) => {
   const kid = r(t, k.皇子 + 0.8, 2);
   const lift = r(t, k.抬旗 + 0.6, 2);
   const weak = r(t, k.收权, 1) * 0.55;
@@ -342,8 +392,8 @@ const MG04 = MG('上三旗 · 下五旗', 'MG04', (t, k) => {
   );
 });
 
-// ───────── MG05 北京内城方位 ─────────
-const MG05 = MG('八旗在北京内城怎么住', 'MG05', (t, k) => {
+// ───────── MG06 北京内城方位 ─────────
+const MG06 = MG('八旗在北京内城怎么住', 'MG06', (t, k) => {
   // 内城 610..1310 × 290..770；外城 540..1380 × 770..880
   const Z: {id: BannerId; x: number; y: number; w: number; h: number; g: number}[] = [
     {id: '正黄', x: 610, y: 290, w: 350, h: 90, g: 0},
@@ -431,8 +481,8 @@ const MG05 = MG('八旗在北京内城怎么住', 'MG05', (t, k) => {
   );
 });
 
-// ───────── MG06 八旗和绿营 ─────────
-const MG06 = MG('八旗和绿营', 'MG06', (t, k) => {
+// ───────── MG07 八旗和绿营 ─────────
+const MG07 = MG('八旗和绿营', 'MG07', (t, k) => {
   const bar = r(t, k.人数, 1.5);
   return (
     <>
@@ -467,8 +517,8 @@ const MG06 = MG('八旗和绿营', 'MG06', (t, k) => {
   );
 });
 
-// ───────── MG07 人口与兵额 ─────────
-const MG07 = MG('人越来越多，兵额不变', 'MG07', (t, k) => {
+// ───────── MG08 人口与兵额 ─────────
+const MG08 = MG('人越来越多，兵额不变', 'MG08', (t, k) => {
   const x0 = 220,
     x1 = 1180,
     yb = 820,
@@ -522,4 +572,4 @@ const MG07 = MG('人越来越多，兵额不变', 'MG07', (t, k) => {
   );
 });
 
-export const ALL_SPECS: Record<string, Spec> = {MG01, MG02, MG03, MG04, MG05, MG06, MG07};
+export const ALL_SPECS: Record<string, Spec> = {MG01, MG02, MG03, MG04, MG05, MG06, MG07, MG08};
